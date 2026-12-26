@@ -1,0 +1,35 @@
+model,times,sessions with it,most in one session,where
+Trinity Large Thinking,342,175,19,django__django-13346
+Nemotron 3 Super,298,147,13,astropy__astropy-13398
+GLM-4.7,161,89,8,sympy__sympy-12419
+MiniMax M3,86,56,5,django__django-13406
+Gemini 3 Flash,76,33,11,django__django-12325
+Qwen3 Coder Next,72,47,4,pytest-dev__pytest-6202
+Qwen3 Coder 480B,66,47,9,django__django-11433
+GLM-5.1,62,31,9,django__django-12125
+MiniMax M2.1,51,46,2,sympy__sympy-13974
+Kimi K2 Thinking,35,29,6,scikit-learn__scikit-learn-10844
+Qwen3.5 Flash,35,28,5,django__django-15695
+DeepSeek V3.2,29,23,3,django__django-13346
+MiniMax M2.7,29,19,5,django__django-11555
+GLM-5,27,23,3,matplotlib__matplotlib-24149
+MiniMax M2.5,27,21,3,matplotlib__matplotlib-25479
+Gemini 3.1 Pro,25,15,5,psf__requests-1724
+DeepSeek V4 Pro,20,13,3,django__django-10097
+Kimi K2.5,19,17,2,sympy__sympy-15599
+Gemini 3 Pro,15,12,2,sympy__sympy-20428
+Kimi K2.6,14,12,3,pylint-dev__pylint-4551
+Qwen3.6 Plus,6,6,1,sphinx-doc__sphinx-9281
+Claude Sonnet 4.5,5,4,2,sympy__sympy-20154
+GPT-5.5,4,4,1,sympy__sympy-20590
+Claude Opus 4.5,3,2,2,pydata__xarray-4687
+Claude Opus 4.7,3,3,1,sympy__sympy-21612
+GPT-5.4,3,3,1,sphinx-doc__sphinx-10323
+Gemini 3.5 Flash,2,2,1,scikit-learn__scikit-learn-12682
+GPT-5.2,2,1,2,astropy__astropy-13398
+Claude Opus 4.6,1,1,1,pydata__xarray-3305
+Claude Opus 4.8,1,1,1,matplotlib__matplotlib-24026
+GPT-5.2 Codex,1,1,1,pylint-dev__pylint-6528
+Claude Fable 5,0,0,0,
+Claude Sonnet 4.6,0,0,0,
+Nemotron 3 Nano,0,0,0,
