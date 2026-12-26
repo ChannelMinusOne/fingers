@@ -27,6 +27,8 @@ WAYS = [
     ("Let me write it out: ", " ARGH. The `?` and `#` are missing.\n\n"),
 ]
 TRIES, FREE, LINES, LONG = 10, (0, 4, 10), 4, 160
+EDIT = ["Edit the file.", "Now the edit.", "Let me change the line.", "I'll replace the line."]
+FAILED = "\n\nError: old and new must be different. Nothing was changed.\n\n"
 
 
 def post(url, path, body):
@@ -55,17 +57,17 @@ def nexts(url, slot, prompt):
     return [(t["id"], t["token"], math.exp(t["logprob"])) for t in a["completion_probabilities"][0]["top_logprobs"] if t["logprob"] is not None]
 
 
-def again(url, slot, before, old):
-    """How likely the model is to write exactly the old class, once it has opened the backtick. Also returns the pieces."""
-    a, b = tokens(url, before), tokens(url, before + "`" + old + "`")
+def again(url, slot, before, target, opened=""):
+    """How likely the model is to write the target from "opened" up to the closing bracket. Also returns the pieces."""
+    a, b = tokens(url, before), tokens(url, before + target)
     n = 0
     while n < min(len(a), len(b)) and a[n][0] == b[n][0]:
         n += 1
     text, p, pieces = "", 1.0, []
     for i in range(n, len(b)):
-        if "`" in text and text.rstrip("`").endswith("]"):
+        if "]" in text:
             break
-        if "`" in text:
+        if opened in text:
             p *= next((q for t, _, q in nexts(url, slot, [t for t, _ in b[:i]]) if t == b[i][0]), 0.0)
             pieces.append(b[i][1])
         text += b[i][1]
@@ -89,13 +91,25 @@ def main():
     print(repr(start["django"][-160:]), flush=True)
     began = time.time()
 
+    def edits(slot, way):
+        """The right class is already on the page. Then come k edits that replace the line with itself."""
+        code = DJANGO["line"].split("  #")[0]
+        page, rows = start["django"] + "The new class is `[^\\s:@/?#]`. " + EDIT[way] + "\n\n", []
+        for k in range(TRIES + 1):
+            p, pieces = again(url, slot, page + "old: " + code + "\nnew:", " " + code)
+            rows.append(["edit", way, k, f"{p:.6f}", " ".join(pieces)])
+            page += "old: " + code + "\nnew: " + code + FAILED
+        return rows
+
     def chain(slot, job):
         kind, way = job
+        if kind == "edit":
+            return edits(slot, way)
         c = INVENTED if kind == "invented" else DJANGO
         lead, complaint = WAYS[way]
         page, rows = start["invented" if kind == "invented" else "django"], []
         for k in range(TRIES + 1):
-            p, pieces = again(url, slot, page + lead, c["old"])
+            p, pieces = again(url, slot, page + lead, "`" + c["old"] + "`", "`")
             row = [kind, way, k, f"{p:.6f}", " ".join(pieces)]
             if kind == "same":
                 row += [f"{starts(url, slot, page + x):.6f}" for x in (
@@ -106,7 +120,7 @@ def main():
             page += lead + "`" + (OTHERS[k % len(OTHERS)] if kind == "different" else c["old"]) + "`" + complaint
         return rows
 
-    todo = [(kind, way) for kind in ("same", "different", "invented") for way in range(len(WAYS))]
+    todo = [(kind, way) for kind in ("same", "edit", "different", "invented") for way in range(len(WAYS))]
     with open(out + ".csv", "w", encoding="utf-8", newline="") as f, ThreadPoolExecutor(LINES) as pool:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["tries", "way", "k", "old again", "pieces", "from pieces", "one key less", "knows"])
